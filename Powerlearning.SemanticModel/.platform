@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Powerlearning"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "0673b11a-8bfd-46a0-8517-573eaa96c456"
+  }
+}
