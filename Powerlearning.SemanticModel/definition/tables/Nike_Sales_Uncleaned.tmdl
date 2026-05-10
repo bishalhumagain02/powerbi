@@ -1,0 +1,131 @@
+table Nike_Sales_Uncleaned
+	lineageTag: e97b49f7-30ad-4468-87fd-cc5cbc2fac85
+
+	column Order_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: d662e45c-c98d-4822-9a3a-2f7c47ccd721
+		summarizeBy: count
+		sourceColumn: Order_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Gender_Category
+		dataType: string
+		lineageTag: b09626fd-3d03-4547-9480-89ac81bcba0b
+		summarizeBy: none
+		sourceColumn: Gender_Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column Product_Line
+		dataType: string
+		lineageTag: 24908ced-9b02-41dc-bd53-c619ba18ede4
+		summarizeBy: none
+		sourceColumn: Product_Line
+
+		annotation SummarizationSetBy = Automatic
+
+	column Product_Name
+		dataType: string
+		lineageTag: 8b68e458-298a-4cb1-8339-ecdfac83ca87
+		summarizeBy: none
+		sourceColumn: Product_Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Size
+		dataType: string
+		lineageTag: c00df101-5877-4de0-85e1-eb0b8b4ced73
+		summarizeBy: none
+		sourceColumn: Size
+
+		annotation SummarizationSetBy = Automatic
+
+	column Units_Sold
+		dataType: int64
+		formatString: 0
+		lineageTag: 093cd463-fe03-44a7-a94f-e71d6c7ce938
+		summarizeBy: sum
+		sourceColumn: Units_Sold
+
+		annotation SummarizationSetBy = Automatic
+
+	column MRP
+		dataType: double
+		lineageTag: c606f84b-41b2-41e6-8640-24eaf66d4799
+		summarizeBy: sum
+		sourceColumn: MRP
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Discount_Applied
+		dataType: double
+		lineageTag: 33601b12-ac5e-45de-9ee8-49ed48e68302
+		summarizeBy: sum
+		sourceColumn: Discount_Applied
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Revenue
+		dataType: double
+		lineageTag: c2e5baa0-0204-4414-9e61-fb544faf0e9f
+		summarizeBy: sum
+		sourceColumn: Revenue
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Order_Date
+		dataType: string
+		lineageTag: 7c3f77ec-0d90-4e39-8039-5d2009237535
+		summarizeBy: none
+		sourceColumn: Order_Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sales_Channel
+		dataType: string
+		lineageTag: ecc21209-ec80-48da-85fb-2fdc259119df
+		summarizeBy: none
+		sourceColumn: Sales_Channel
+
+		annotation SummarizationSetBy = Automatic
+
+	column Region
+		dataType: string
+		lineageTag: 8515bc4a-e4b5-4e14-bc67-73ea2f65f903
+		summarizeBy: none
+		sourceColumn: Region
+
+		annotation SummarizationSetBy = Automatic
+
+	column Profit
+		dataType: double
+		lineageTag: 005f27ef-43f2-43ab-b805-b4313f7d4575
+		summarizeBy: sum
+		sourceColumn: Profit
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Nike_Sales_Uncleaned = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\humag\Downloads\nike\Nike_Sales_Uncleaned.csv"),[Delimiter=",", Columns=13, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Order_ID", Int64.Type}, {"Gender_Category", type text}, {"Product_Line", type text}, {"Product_Name", type text}, {"Size", type text}, {"Units_Sold", Int64.Type}, {"MRP", type number}, {"Discount_Applied", type number}, {"Revenue", type number}, {"Order_Date", type text}, {"Sales_Channel", type text}, {"Region", type text}, {"Profit", type number}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

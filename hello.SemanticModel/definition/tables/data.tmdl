@@ -1,0 +1,77 @@
+table data
+	lineageTag: ca5e7dfb-5e22-4cea-9bc4-81f49550db7d
+
+	column 'Sales Person'
+		dataType: string
+		lineageTag: 5f83a0aa-d914-4148-a843-5589db341478
+		summarizeBy: none
+		sourceColumn: Sales Person
+
+		annotation SummarizationSetBy = Automatic
+
+	column Country
+		dataType: string
+		lineageTag: 1d2ee484-8ab2-496f-abdf-519564c004a2
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Country
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = User
+
+	column Product
+		dataType: string
+		lineageTag: 4d67b073-5945-4143-846c-5405b18e8d9e
+		summarizeBy: none
+		sourceColumn: Product
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: fd55c40c-b655-45b8-a9ee-10c5877a2a3b
+		summarizeBy: none
+		sourceColumn: Date
+
+		variation Variation
+			isDefault
+			relationship: 9dac7d9a-a951-4f77-8e74-67f3e7020437
+			defaultHierarchy: LocalDateTable_e3cb7806-d279-40d5-af7f-5f32ac6291db.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Amount
+		dataType: int64
+		formatString: 0
+		lineageTag: 197b80b6-e4ef-44ad-bd97-9b5594b6e930
+		summarizeBy: sum
+		sourceColumn: Amount
+
+		annotation SummarizationSetBy = User
+
+	column 'Boxes Shipped'
+		dataType: int64
+		formatString: 0
+		lineageTag: 8835ccd6-fad2-470e-8251-d2646ded13a8
+		summarizeBy: sum
+		sourceColumn: Boxes Shipped
+
+		annotation SummarizationSetBy = Automatic
+
+	partition data = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\humag\Downloads\sample-data-10mins.xlsx"), null, true),
+				    data_Sheet = Source{[Item="data",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(data_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Sales Person", type text}, {"Country", type text}, {"Product", type text}, {"Date", type date}, {"Amount", Int64.Type}, {"Boxes Shipped", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

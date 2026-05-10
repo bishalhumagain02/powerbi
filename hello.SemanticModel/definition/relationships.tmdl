@@ -1,0 +1,5 @@
+relationship 9dac7d9a-a951-4f77-8e74-67f3e7020437
+	joinOnDateBehavior: datePartOnly
+	fromColumn: data.Date
+	toColumn: LocalDateTable_e3cb7806-d279-40d5-af7f-5f32ac6291db.Date
+

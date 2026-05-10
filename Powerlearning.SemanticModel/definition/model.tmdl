@@ -10,5 +10,9 @@ annotation __PBI_TimeIntelligenceEnabled = 1
 
 annotation PBI_ProTooling = ["DevMode"]
 
+annotation PBI_QueryOrder = ["Nike_Sales_Uncleaned"]
+
+ref table Nike_Sales_Uncleaned
+
 ref cultureInfo en-US
 
